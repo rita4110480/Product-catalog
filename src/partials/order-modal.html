@@ -1,0 +1,46 @@
+<div class="modal js-order-modal">
+  <div class="modal-content">
+    <button
+      class="modal-close js-order-close"
+      type="button"
+      aria-label="Закрити модальне вікно"
+    >
+      ×
+    </button>
+    <h2>Оформлення замовлення</h2>
+    <form class="order-form js-order-form">
+      <input type="hidden" name="productId" />
+      <label>
+        Ім’я
+        <input
+          name="name"
+          required
+          pattern="[A-Za-zА-Яа-яІіЇїЄєҐґ' -]{2,}"
+        />
+      </label>
+      <label>
+        Телефон
+        <input
+          name="phone"
+          required
+          pattern="\+380[0-9]{9}"
+          placeholder="+380XXXXXXXXX"
+        />
+      </label>
+      <label>
+        Кількість
+        <input
+          name="quantity"
+          type="number"
+          min="1"
+          max="10"
+          value="1"
+          required
+        />
+      </label>
+      <button type="submit">Підтвердити</button>
+    </form>
+    <p class="js-order-message"></p>
+  </div>
+</div>
+
