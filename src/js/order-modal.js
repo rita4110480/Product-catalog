@@ -8,19 +8,51 @@ const orderForm = document.querySelector('.js-order-form');
 const orderMessage = document.querySelector('.js-order-message');
 const submitButton = orderForm.querySelector('button[type="submit"]');
 
-// Додайте обробники відкриття, закриття та submit форми.
+openOrderButton.addEventListener('click', onOrderClick);
+orderCloseButton.addEventListener('click', onOrderClose);
+orderForm.addEventListener('submit', onSubmit);
 
 function onOrderClick(event) {
-  // Отримайте id товару з кнопки.
-  // Закрийте модалку деталей і відкрийте форму.
-  // Очистьте форму, повідомлення та запишіть id у приховане поле.
+ 
+  const productId = event.target.dataset.id;
+  productModal.classList.remove('is-open');
+  orderModal.classList.add('is-open');
+
+  orderForm.reset();
+  orderMessage.textContent = '';
+  orderForm.elements.productId.value = productId;
+
 }
 
+function onOrderClose() {
+  orderModal.classList.remove('is-open');
+}
+
+
 async function onSubmit(event) {
-  // Скасуйте стандартне відправлення форми.
-  // Отримайте productId і quantity з elements.
-  // Заблокуйте submitButton.
-  // Надішліть POST-запит і покажіть номер замовлення.
-  // Обробіть помилку та розблокуйте кнопку у finally.
+  event.preventDefault();
+  const { productId, quantity } = event.currentTarget.elements;
+
+  submitButton.disabled = true;
+
+  try {
+    const response = await axios.post('https://dummyjson.com/carts/add', {
+      userId: 1,
+      products: [
+        {
+          id: Number(productId.value),
+          quantity: Number(quantity.value),
+        },
+      ],
+    });
+
+    orderMessage.textContent = `Замовлення оформлено. Номер: ${response.data.id}`;
+   
+  } catch (error) {
+    orderMessage.textContent = 'Не вдалося оформити замовлення.';
+    
+  }finally {
+     submitButton.disabled = false;
+  }
 }
 

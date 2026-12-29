@@ -1,10 +1,23 @@
 import axios from 'axios';
 
-const BASE_URL = 'https://dummyjson.com';
+export const BASE_URL = 'https://dummyjson.com';
 
 export async function getProducts(category = 'all') {
-  // Сформуйте endpoint залежно від значення category.
-  // Виконайте GET-запит через axios.
-  // Поверніть response.data.products.
+  let endpoint = `${BASE_URL}/products`;
+
+  if (category !== 'all') {
+    endpoint = `${BASE_URL}/products/category/${category}`;
+  }
+
+
+  const response = await axios.get(endpoint, {
+    params: {
+      limit: 12,
+    },
+  });
+ 
+  return response.data.products;
 }
+
+getProducts();
 
